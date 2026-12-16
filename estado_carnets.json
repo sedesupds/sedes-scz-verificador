@@ -1,7 +1,23 @@
 {
   "institucion": "SEDES Santa Cruz \u2014 \u00C1rea de Medicina Tradicional",
-  "actualizado": "10/12/2026 06:09",
-  "total": 0,
+  "actualizado": "10/12/2026 06:14",
+  "total": 1,
   "incluirNombre": true,
-  "registros": {}
+  "registros": {
+    "016115": {
+      "n": "016115",
+      "nc": "SEDES-MT-SCZ-2026-0001",
+      "e": "Vigente",
+      "ent": "Entregado",
+      "t": "Original",
+      "f": "10/12/2026",
+      "x": "10/12/2027",
+      "v": "bba7d8ff",
+      "nom": "FABIOLA VELIZ",
+      "aso": "ACOAMETRAP",
+      "esp": "M\u00C9DICO NATURISTA TRADICIONAL - NATURISTA",
+      "mat": "MT3456356",
+      "reg": "001"
+    }
+  }
 }
