@@ -156,6 +156,37 @@
   .status-vencido .status-icon, .status-anulado .status-icon { color: #C81E1E; }
   .status-title { font-size: 16.5px; font-weight: 800; letter-spacing: .01em; }
   .status-desc { font-size: 12.8px; opacity: 0.92; margin-top: 2px; }
+  .titular-photo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: rgba(244, 249, 246, 0.92);
+    border: 1px solid #D3E6DA;
+    border-radius: 18px;
+    padding: 12px 14px;
+    margin-bottom: 12px;
+  }
+  .titular-photo {
+    width: 74px;
+    height: 86px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 2px solid #FFFFFF;
+    box-shadow: 0 6px 16px rgba(0, 72, 36, 0.16);
+    flex-shrink: 0;
+  }
+  .titular-photo-name {
+    font-size: 15.5px;
+    font-weight: 800;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .titular-photo-role {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--emerald-deep);
+    margin-top: 3px;
+  }
   .grid-meta {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -340,9 +371,20 @@
       `;
     }
 
+    const photoBannerHtml = rec.foto ? `
+      <div class="titular-photo-wrap">
+        <img src="${rec.foto}" alt="Foto del Titular" class="titular-photo" />
+        <div>
+          <div class="meta-label">Titular Acreditado</div>
+          <div class="titular-photo-name">${esc(rec.nom || 'Titular Verificado')}</div>
+          ${rec.esp ? `<div class="titular-photo-role">${esc(rec.esp)}</div>` : ''}
+        </div>
+      </div>
+    ` : '';
+
     const extraHtml = rec.nom ? `
-      <div class="meta-item full"><div class="meta-label">Titular Acreditado</div><div class="meta-val">${esc(rec.nom)}</div></div>
-      ${rec.esp ? `<div class="meta-item full"><div class="meta-label">Matrícula / Especialidad</div><div class="meta-val">${esc(rec.esp)}</div></div>` : ''}
+      ${!rec.foto ? `<div class="meta-item full"><div class="meta-label">Titular Acreditado</div><div class="meta-val">${esc(rec.nom)}</div></div>` : ''}
+      ${!rec.foto && rec.esp ? `<div class="meta-item full"><div class="meta-label">Matrícula / Especialidad</div><div class="meta-val">${esc(rec.esp)}</div></div>` : ''}
       ${rec.aso ? `<div class="meta-item"><div class="meta-label">Asociación</div><div class="meta-val">${esc(rec.aso)}</div></div>` : ''}
       ${rec.mat ? `<div class="meta-item"><div class="meta-label">N° Matrícula RUMETRAB</div><div class="meta-val">${esc(rec.mat)}</div></div>` : ''}
     ` : '';
@@ -355,6 +397,7 @@
           <div class="status-desc">${esc(desc)}</div>
         </div>
       </div>
+      ${photoBannerHtml}
       <div class="grid-meta">
         ${docHeaderTiles}
         <div class="meta-item"><div class="meta-label">Fecha Emisión</div><div class="meta-val">${esc(rec.f)}</div></div>
